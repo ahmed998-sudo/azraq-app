@@ -21,3 +21,15 @@ python3 -m http.server 8000
 - واجهة RTL متجاوبة وقابلة للتثبيت كتطبيق ويب تقدمي (PWA).
 
 زر استخراج النص من صورة يستخدم واجهة `TextDetector` التجريبية عندما يدعمها المتصفح. في المتصفحات الأخرى يمكن نسخ النص المطبوع ولصقه في المحرّر؛ لا يعتمد التطبيق على خدمة OCR خارجية.
+
+## بناء نسخة Android للاختبار
+
+يتطلب البناء Node.js 24 أو أحدث، وJDK 21، وAndroid SDK Platform 37 وAndroid SDK Build-Tools 37.0.0. عيّن `ANDROID_HOME` أو `ANDROID_SDK_ROOT` إلى مسار Android SDK وثبّت رخص SDK المطلوبة.
+
+```sh
+npm ci
+npm run android:add   # مرة واحدة لإنشاء مشروع Android الأصلي
+npm run android:debug
+```
+
+بعد إعداد Android Studio وSDK يمكن تحديث ملفات الويب وتشغيل المزامنة مجدداً عبر `npm run android:sync`. تحفظ نسخة الاختبار غير الموقعة في `artifacts/azraq-debug.apk`؛ ثبّتها على جهاز اختبار باستخدام `adb install -r artifacts/azraq-debug.apk`. يتفعّل بناء GitHub Actions عند كل دفع إلى `main` أو عند تشغيله يدوياً، لكنه لا يبني أو يرفع ملف APK إلا إذا كان المستودع خاصاً، لأن صلاحية تنزيل الأثر تتبع صلاحية المستودع. لا يرفع هذا المشروع التطبيق أو ملف APK إلى أي متجر أو خدمة نشر.

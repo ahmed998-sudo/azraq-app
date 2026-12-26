@@ -1,0 +1,20 @@
+{
+  "name": "azraq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "تطبيق أزرق العربي لتحرير الكتابة اليدوية",
+  "scripts": {
+    "web:prepare": "node scripts/prepare-web.mjs",
+    "android:add": "npm run web:prepare && cap add android",
+    "android:sync": "npm run web:prepare && cap sync android",
+    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug && node ../scripts/copy-apk.mjs",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

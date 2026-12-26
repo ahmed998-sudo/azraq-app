@@ -1,0 +1,64 @@
+name: Build Android debug APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-debug-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Artifacts inherit repository access. Never upload the test APK from a public repo.
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: |
+            platform-tools
+            platforms;android-37
+            build-tools;37.0.0
+          accept-android-sdk-licenses: true
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Add Android platform if needed
+        run: |
+          if [ ! -d android ]; then
+            npm run android:add
+          fi
+
+      - name: Build debug APK
+        run: npm run android:debug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: azraq-debug-apk
+          path: artifacts/azraq-debug.apk
+          if-no-files-found: error
+          retention-days: 14

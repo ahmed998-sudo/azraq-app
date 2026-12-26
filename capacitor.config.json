@@ -1,0 +1,8 @@
+{
+  "appId": "com.azraq.app",
+  "appName": "أزرق",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

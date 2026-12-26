@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">أزرق</string>
+    <string name="title_activity_main">أزرق</string>
+    <string name="package_name">com.azraq.app</string>
+    <string name="custom_url_scheme">com.azraq.app</string>
+</resources>
