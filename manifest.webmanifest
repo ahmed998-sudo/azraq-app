@@ -1,0 +1,19 @@
+{
+  "name": "أزرق — الكتابة العربية بخط اليد",
+  "short_name": "أزرق",
+  "description": "حرّر صور الكتابة اليدوية وحوّل نصوصك العربية إلى صفحات بخط اليد.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f3",
+  "theme_color": "#102e35",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

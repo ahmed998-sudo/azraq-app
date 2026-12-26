@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#102e35">
+    <meta name="description" content="أزرق — حرّر صور الكتابة اليدوية وحوّل نصوصك العربية إلى صفحات بخط اليد.">
+    <title>أزرق — اكتبها بطريقتك</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="أزرق، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">أ</span>
+        <span class="brand-name">أزرق<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="saved-label"><span class="saved-dot"></span> محفوظ على جهازك</span>
+        <button class="avatar" type="button" aria-label="حسابك">م</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> مساحة الكتابة العربية</p>
+          <h1>اكتبها <span>بطريقتك.</span></h1>
+          <p class="intro-copy">من ورقتك إلى خطّك — لمسة واحدة تغيّر كل شيء.</p>
+        </div>
+        <div class="intro-ornament" aria-hidden="true">
+          <span class="ornament-circle"></span><span class="ornament-line"></span>
+        </div>
+      </section>
+
+      <nav class="mode-switch" aria-label="أدوات أزرق">
+        <button class="mode-button active" data-mode="write" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11a2.1 2.1 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
+          <span>اكتب بخط اليد</span>
+        </button>
+        <button class="mode-button" data-mode="edit" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m20.5 15-5-5L6 19.5"/></svg>
+          <span>حرّر صورة</span>
+        </button>
+        <span class="mode-hint">اختر مساحة العمل</span>
+      </nav>
+
+      <section class="workspace">
+        <aside class="controls-panel">
+          <div class="panel-heading">
+            <span class="step-number">١</span>
+            <div><h2 id="controls-title">نصّك بخط اليد</h2><p id="controls-subtitle">اكتب أو الصق النص هنا</p></div>
+          </div>
+
+          <div class="write-controls">
+            <label class="field-label" for="text-input">النص العربي</label>
+            <textarea id="text-input" rows="5" placeholder="ابدأ بكتابة نصّك هنا…" spellcheck="false">بسم الله الرحمن الرحيم
+
+أهلاً بك في أزرق.
+كل فكرة تستحق أن تُكتب بخطّ اليد.</textarea>
+            <div class="textarea-footer"><button class="text-action" id="extract-button" type="button">استخراج من صورة <span aria-hidden="true">↗</span></button><span id="char-count">٧٣ حرفاً</span></div>
+            <div class="field-divider"></div>
+            <div class="field-row">
+              <span class="field-label">أسلوب الخط</span>
+              <span class="field-caption">اختر إحساسك</span>
+            </div>
+            <div class="style-options" role="group" aria-label="أسلوب الخط">
+              <button class="style-option selected" data-font="serif" type="button"><span class="style-sample naskh">أ ب</span><span>نسخ</span></button>
+              <button class="style-option" data-font="sans" type="button"><span class="style-sample ruqaa">أ ب</span><span>رقعة</span></button>
+              <button class="style-option" data-font="calligraphy" type="button"><span class="style-sample calligraphy">أ ب</span><span>ديواني</span></button>
+            </div>
+            <div class="field-row color-row"><span class="field-label">لون الحبر</span><span class="color-value" id="color-value">أزرق ليلي</span></div>
+            <div class="color-options" role="group" aria-label="لون الحبر">
+              <button class="color-swatch selected" data-color="#183e56" data-name="أزرق ليلي" style="--swatch:#183e56" aria-label="أزرق ليلي" type="button"></button>
+              <button class="color-swatch" data-color="#526a4f" data-name="أخضر زيتوني" style="--swatch:#526a4f" aria-label="أخضر زيتوني" type="button"></button>
+              <button class="color-swatch" data-color="#542a40" data-name="عنابي" style="--swatch:#8b4256" aria-label="عنابي" type="button"></button>
+              <button class="color-swatch" data-color="#1c1c1c" data-name="أسود فحمي" style="--swatch:#252b2d" aria-label="أسود فحمي" type="button"></button>
+              <label class="custom-color" title="لون مخصص"><input id="custom-color" type="color" value="#183e56" aria-label="اختر لوناً مخصصاً"><span>＋</span></label>
+            </div>
+            <div class="field-row size-row"><label class="field-label" for="text-size">حجم الخط</label><span id="size-value">٢٦</span></div>
+            <input id="text-size" class="range-input" type="range" min="18" max="42" value="26">
+          </div>
+
+          <div class="edit-controls" hidden>
+            <p class="edit-intro">حمّل صورة ورقتك، ثم غيّر لون الحبر أو امسح ما لا تريد.</p>
+            <label class="upload-button" for="image-upload"><span class="upload-icon">↑</span><span><strong>اختر صورة من جهازك</strong><small>PNG أو JPG — حتى 20 ميغابايت</small></span></label>
+            <input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div class="field-divider"></div>
+            <label class="field-label" for="edit-color">لون الحبر الجديد</label>
+            <div class="editor-color-row"><input id="edit-color" type="color" value="#397b77"><span>تغيير لون الكتابة الداكنة</span></div>
+            <button class="secondary-action" id="recolor-button" type="button">تغيير لون الحبر <span aria-hidden="true">↗</span></button>
+            <div class="field-divider"></div>
+            <div class="tool-title"><span class="field-label">أداة المسح</span><span class="field-caption">حدّد المنطقة واسحب</span></div>
+            <button class="eraser-toggle" id="eraser-button" type="button" aria-pressed="false"><span class="eraser-icon">⌫</span><span><strong>ممحاة يدوية</strong><small>امسح توقيعاً أو كتابةً بالفرشاة</small></span><span class="toggle-indicator"></span></button>
+            <div class="field-row brush-row"><label class="field-label" for="brush-size">حجم الممحاة</label><span id="brush-value">٢٤</span></div>
+            <input id="brush-size" class="range-input" type="range" min="8" max="72" value="24">
+            <p class="edit-tip">نصيحة: يمكنك التراجع عن آخر تعديل من زر التراجع أسفل الصورة.</p>
+          </div>
+        </aside>
+
+        <section class="preview-panel" aria-label="معاينة الورقة">
+          <div class="preview-toolbar">
+            <div class="preview-title"><span class="preview-indicator"></span><span id="preview-title">معاينة الورقة</span><span class="live-badge">مباشر</span></div>
+            <div class="preview-actions">
+              <button id="undo-button" class="icon-button" type="button" aria-label="تراجع" title="تراجع" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 0 12h-2"/></svg></button>
+              <button id="zoom-button" class="icon-button zoom-button" type="button" aria-label="ملاءمة حجم الورقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></button>
+            </div>
+          </div>
+          <div class="paper-stage" id="paper-stage">
+            <div class="paper-frame">
+              <canvas id="paper-canvas" width="900" height="1200" aria-label="معاينة الصفحة المكتوبة بخط اليد"></canvas>
+              <div class="empty-overlay" id="empty-overlay" hidden><span class="empty-icon">✳</span><strong>ورقتك بانتظارك</strong><span>حمّل صورة لتبدأ التحرير</span></div>
+            </div>
+          </div>
+          <div class="canvas-toolbar">
+            <span class="canvas-tip" id="canvas-tip"><span class="tip-star">✳</span> يتغيّر شكل الكتابة مباشرةً</span>
+            <span class="canvas-dimensions" id="canvas-dimensions">A4 &nbsp;·&nbsp; ٢١ × ٢٩٫٧ سم</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="export-bar" aria-label="تصدير العمل">
+        <div class="export-copy"><span class="export-icon">↓</span><div><strong>ورقتك جاهزة؟</strong><small>صدّرها واحتفظ بها بجودتها الكاملة</small></div></div>
+        <div class="export-actions">
+          <button class="export-button export-png" data-format="png" type="button"><span>↓</span> PNG</button>
+          <button class="export-button export-jpg" data-format="jpg" type="button"><span>↓</span> JPG</button>
+          <button class="export-button export-pdf" data-format="pdf" type="button"><span>↓</span> PDF</button>
+        </div>
+      </section>
+      <p class="privacy-note"><span>◈</span> خصوصيتك محفوظة — تتم المعالجة على جهازك ولا نرفع صورك إلى أي خادم.</p>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
